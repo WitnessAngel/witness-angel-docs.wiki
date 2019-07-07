@@ -152,3 +152,48 @@ Avoid using, for important concepts of the application, identifiers that are inv
 - beware of broken tests, like those looping on an empty container ; it's useful to "test your tests", by randomly modifying your API, and checking that it makes your tests fail (some even use automated "fuzzers", but it might be overkill) ; and the "code coverage" of your test files should, naturally, be around 100%
 - beware of BUZZ concepts like test-driven-development (TDD) or behaviour-driven-development (BDD) ; fighting with the implementation of an API, until its architecture is robust, loose-coupled, and upgradeable, is the PRIMARY concern ; tests can very well be done later, using standard tools like pytest, and the advice above about "testing your tests"
 
+
+
+
+
+
+## Internationalization and Localization
+
+Keep in mind that everything can differ from one culture to another: dates, number formats, numbers of different plurals, reading skills...
+
+Be careful to translate the strings as late as possible, to facilitate language change on the fly (but use "gettext_noop()" to mark the strings as soon as they appear in the code).
+
+Original strings in normal ENGLISH must be used, not identifiers such as "INTRO_PAGE_LABEL", because it provides an acceptable fallback, simplifies the translators' autonomy and accuracy, and ensures that changes in the English language will be reflected in all languages.
+
+Do not translate technical identifiers (lists, classes and identifiers...), only interface texts.
+
+IMPORTANT ADVICE: http://www.gnu.org/software/gettext/manual/gettext.html#Preparing-Strings
+
+
+## HTML/CSS WEB
+
+
+We can use "ids" for unique components (e. g. a launch button...), but always classes for styles that will be shared between several components; note that CSS linters go further, and prescribe to ban ids.... 
+
+In CSS, always separate the intrinsic styles of an object (color, background, minimum sizes and margin/padding) from its positioning in the layout (display, alignment, special margins...); we must thus be able to change the layout of the pages by reusing without problem the same graphic widgets.
+
+Make a HARMONIOUS css layout: the blocks must stack logically, without constantly using hacks (negative margins, huge line-height, block overlaps...); this allows to be robust and portable between browsers.
+
+Do not auto close tags that are supposed to have children (e. g. no <script/> or <div/>, put <script></script> or <div></div> instead), this can cause big bugs on some browsers or when loading angularJS templates.
+
+When using SCSS : the colors must be grouped into SCSS variables at the beginning of the chain, to facilitate the "skinning" of the application.
+
+- use "box-sizing: border-box" by default for any layout (much more logical than the historical CSS layout)
+- if there is a problem with the readability of titles and texts, "text-shadow" is a good solution
+- a jpeg quality of 85% is more than enough and greatly reduces the size of the big images
+- resize (under paint.net, Gimp...) the images exactly to the max size they will be given in the web page, otherwise it makes the page heavier, and it shows visual defects during the automatic resizing (do not leave images 2800px wide, in any case); easy easy-thumbnails for dynamic image resizing
+- never upsize (resize by increasing the size) the images, because it makes them pixelated or blurry; start from the original, high definition image.
+- in general, ALWAYS work with transparent PNGs for icons (and jpgs for backgrounds)
+- never use non-ascii characters in img/js/css WEB file names (=> anyway, stay in English) because URLs are ascii-only on most websites.
+- do not expose an email address, nor an email form, without an anti-spam system (obfuscation, invisible fields...)
+- the keys of a javascript object are NOT ordered (during a for..in or Object.keys()), so think about sorting them if necessary, even if some browsers seem to keep them in the order of definition. In Python, we have OrderedDicts and other "collections" for these particular cases.
+- we cannot put variables or operations in the keys of a literal javascript object: {"key": "value"} and {key: "value"} are identical, and {prefix+"k "+"e "+"y": "value"} is prohibited; therefore use a mini-function of the type "pairs_to_object([[prefix+"k "+"ey", "value"],[prefix+"k "+"ey2", "value2"])" to dynamically construct the value keys directly in a large literal data tree (or use the notation myobj["K "+"ey"]=value after having created the object in question). 
+- the dimensions, and especially the margins and paddings, which are in "%" can be treacherous (percentage of what?), check each time if px are not more appropriate.
+- think about checking the design under firefox, chrome and Edge, and Safari if available
+- tabindex property: add them only if it is really necessary, because the browser often does better than us
+- put unbreakable spaces before the colon or other separate punctuation to avoid line breaks (ALT+255 for gettext translations): http://fr.wikipedia.org/wiki/Espace_ins%C3%A9cable
