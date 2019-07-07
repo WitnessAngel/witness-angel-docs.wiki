@@ -91,13 +91,13 @@ Not only these names must be coherent with the surrounding code (or, by default,
 
 Some advice: http://www.makinggoodsoftware.com/2009/05/04/71-tips-for-naming-variables/
 
-* NAMES of VARIABLE *
+**NAMES of VARIABLE**
 
 Variables like is<smth> or has<smth> should be booleans, and unless well documented so, shouldn't be None.
 
 In rare cases, it's useful to specify the type of variable at the end of the name (eg. user_properties_list), needless to see that this type should then be a real parent class of the variable.
 
-* NAMES of CALLABLES *
+**NAMES of CALLABLES**
 
 <pre>
 
@@ -141,20 +141,19 @@ Avoid using, for important concepts of the application, identifiers that are inv
 ## Testing
 
 - TESTS ARE CODE ; so all the usual best practices (DRY, readability, meaningful names and comments...) apply. Tests should be architectured with about the same level of engineering as the APIs that they target, by using class hierarchies, decorators, and frameworks/runners like pytest
-- utilities and algorithms must be thoroughly tested, since they are the "bricks" on which higher level "orchestration" functions are built
+- small utilities and algorithms must be thoroughly tested, since they are the "bricks" on which higher level "orchestration" functions are built ; one should check each possible path (and not not skimp on mockups and monkey-patching)
 - don't skip the testing of low level, technical errors, like network timeouts ; they can be faked by mockups and monkey-patching, and they WILL happen in prod
-- end-to-end tests are also very important, even if we then only seek to test "nominal cases" and "some error cases" ; do not believe that if all small utilities work, end-to-end will naturally work
 - it's normal to have some redundancy in the testing of some utilities, when testing different levels of an API ; thus, breaking end utilities might break BOTH their dedicated unit-tests, and higher-level tests
+- end-to-end tests are also very important, even if we then only seek to test "nominal cases" and "some error cases" ; do not believe that if all small utilities work, end-to-end will naturally work
 - the end-to-end of traditional webpages (not webservices) might be very hard to test, especially if it includes javascript or canvas. Webtest, Selenium tests and the like can help, but it's reasonable to skip some testing here, as long as problems are easily visible when using the website, and as the code concerned is only specific to this page (thus a simple non-regression check after evolutions should suffice)
-- code (or, better, branch) coverage is important, but not sufficient to determine if an API is tested enough ; white-box testing (checking the internals of your functions) is helpful for that ; a code-coverage below 100% (but above 90%) might be OK, as long as only "corner-case error logging/handling" is concerned 
+- code (or, better, branch) coverage is important, but not sufficient to determine if an API is tested enough ; white-box testing (knowing the internals of tested functions) is helpful for that 
+- about any line of code must be *covered* by the test set (except for abnormal/unexpected error converters, webservice clients replaced by mockups, and maybe corner-case error logging/handling)
 - tests must have a balanced level of precision. They mustn't all break every time a minor modification is made (so use coherence tests, which compare the output of different API methods). But on the other end it's valuable to have a FEW very strict checks on each function, so that even retrocompatible changes (like adding a fied to a dict) force you to check and update your tests
 - randomizing your inputs is a handy way of increasing the robustness of your API. Just ensure that random values are well stored in intermediate variables, so that on failure the test reporter will give you enough info to investigate. Having a non-reproduceable, or difficult-to-investigate, test failure, can be quite irritating
 - beware of broken tests, like those looping on an empty container ; it's useful to "test your tests", by randomly modifying your API, and checking that it makes your tests fail (some even use automated "fuzzers", but it might be overkill) ; and the "code coverage" of your test files should, naturally, be around 100%
 - beware of BUZZ concepts like test-driven-development (TDD) or behaviour-driven-development (BDD) ; fighting with the implementation of an API, until its architecture is robust, loose-coupled, and upgradeable, is the PRIMARY concern ; tests can very well be done later, using standard tools like pytest, and the advice above about "testing your tests"
-
-
-
-
+- the tests must always ensure a code **correct** (which does what you want) and **robust** (which reacts well to pathological cases); any **requirement** present in the expressions of needs must be tested
+- if competing workflows appear, use a **Fuzzer** to check for the absence of **race-conditions**
 
 
 ## Internationalization and Localization
@@ -218,7 +217,8 @@ Use "rebase" as much as possible as long as a branch is in development (do not m
 
 Consider deleting obsolete "origin/xxxx" remote branches (destroyed by their creator), with "git remote prune origin" or the "--prune" option of git fetch.
 
-(Almost) daily workflow: 
+**(Almost) daily workflow **
+
 * important evolutions (new service, new messaging...) take place in separate branches
 * minor bugfixes, or microevolutions of tests/mockups can take place directly on the master branch, as long as it remains **stable**
 * check the changes that have taken place on this repository on a daily basis (git fetch)
@@ -227,23 +227,10 @@ Consider deleting obsolete "origin/xxxx" remote branches (destroyed by their cre
 * make a "commit" for any autonomous modification (avoid grouping different evolutions in a commit), in order to facilitate possible future "revert".
 * push every day on a private remote branch ("origin/_static_mockup") the current modifications, to save them
 * push on a public branch ("origin/static_mockup") the stabilized modifications, ready to be merged into the master
+* the "lightweight reviews" on the business code must be respected (only tests can avoid it):
+    * each "commit" must be preceded by a mini-review by the coder himself
+    * each "merge" of a colleague's code must give rise to a mini-review, **at least** to verify the impacts on the shared modules (core of the framework)
+    * when a new module is finalised and transferred to the Master branch, a complete review of the module must be carried out by a lead developer
+        - if the reviewer already knows the functional need behind this new development, he/she must ensure that it is respected, during the review
+        - if the reviewer does not know the underlying need, he/she should note what this new module does, and compare this, in the end, with the expression of need
 
-
-**Global workflow**
-
-<pre>
-- the development workflow is strongly linked to the use of a DVCS (e.g. GIT), see above
-- the "lightweight reviews" on the business code must be respected (only tests can avoid it):
-    - each "commit" must be preceded by a mini-review by the coder himself
-    - each "merge" of a colleague's code must give rise to a mini-review, **at least** to verify the impacts on the shared modules (core of the framework)
-    - when a new module is finalised and transferred to the Master branch, a complete review of the module must be carried out by a third party
-        - if it already knows the functional need behind this new development, it must ensure that it is respected during its review
-        - if she does not know the underlying need, she should note what this new module does, and compare this, in the end, with the expression of need
-- the tests must always ensure a code **correct** (which does what you want) and **robust** (which reacts well to pathological cases):
-   - any line of code must be *covered* by the test set (except for abnormal/unexpected error converters, and webservice clients replaced by mockups)
-   - any *requirement* present in the expressions of need must be tested
-   - sensitive algorithms must have dedicated unit tests, checking each possible path (do not skimp on mockups and monkey-patching)
-   - nominal cases and main error cases must be covered by end-to-end tests
-   - if new competing workflows appear, use a *Fuzzer* to check for the absence of **race-conditions**
-- assign Redmine tickets to themselves and update their status, but finally set them to "resolved" and not "closed "n to let the project managers close them after verification
-</pre>
