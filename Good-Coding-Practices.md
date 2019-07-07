@@ -25,6 +25,7 @@ It also means that some intermediate ("wrapper") functions may be created only f
 
 ## The Zen of Python
 
+<pre>
 > Beautiful is better than ugly.
 > Explicit is better than implicit.
 > Simple is better than complex.
@@ -44,7 +45,7 @@ It also means that some intermediate ("wrapper") functions may be created only f
 > If the implementation is hard to explain, it's a bad idea.
 > If the implementation is easy to explain, it may be a good idea.
 > Namespaces are one honking great idea -- let's do more of those!
-
+</pre>
 
 
 ## Miscellaneous remarks
@@ -166,7 +167,7 @@ Do not translate technical identifiers (lists, classes and identifiers...), only
 IMPORTANT ADVICE: http://www.gnu.org/software/gettext/manual/gettext.html#Preparing-Strings
 
 
-## HTML/CSS WEB
+# HTML/CSS WEB
 
 
 We can use "ids" for unique components (e. g. a launch button...), but always classes for styles that will be shared between several components; note that CSS linters go further, and prescribe to ban ids.... 
@@ -198,7 +199,7 @@ When using SCSS : the colors must be grouped into SCSS variables at the beginnin
 - it seems impossible to animate a css property set to"!important" (https://developer.mozilla.org/en/docs/Web/CSS/@keyframes)
 
 
-## Workflow with GIT
+# Workflow with GIT
 
 QUICK REF: http://ndpsoftware.com/git-cheatsheet.html
 
