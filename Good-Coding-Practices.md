@@ -197,3 +197,53 @@ When using SCSS : the colors must be grouped into SCSS variables at the beginnin
 - think about checking the design under firefox, chrome and Edge, and Safari if available
 - tabindex property: add them only if it is really necessary, because the browser often does better than us
 - put unbreakable spaces before the colon or other separate punctuation to avoid line breaks (ALT+255 for gettext translations): http://fr.wikipedia.org/wiki/Espace_ins%C3%A9cable
+- do not confuse the different casings of the css properties of DOM elements, according to their access in javascript: "el.style.transformOrigin = ..." but "el.style.setProperty('transform-origin', ...,'important')". 
+- Note that"!important" can only be set with setProperty(), in javascript. 
+- it seems impossible to animate a css property set to"!important" (https://developer.mozilla.org/en/docs/Web/CSS/@keyframes)
+
+
+## Workflow with GIT
+
+
+QUICK REF: http://ndpsoftware.com/git-cheatsheet.html
+
+The docstrings of the code, and commit messages of Git, must be imperative ("Compile files and output a json string", "Fix syntax errors in build.sh"...). It is less natural to write than from the present or the past, but much more natural when it comes to rereading them (git cherry picking, self-documentation...).
+
+Start with a capital letter in git commit messages.
+
+Guidelines :
+https://wiki.gnome.org/Git/CommitMessages
+
+Use "rebase" as much as possible as long as a branch is in development (do not merge continuously with origin/master); the best is to push --force on a "temporary" branch with an underscore (eg. origin/_dynamic_mockup) just to save the work, and rebase every day on origin/master, then push on a real branch (eg. origin/dynamic_mockup) only when the evolution is ready to merge.
+
+Consider deleting obsolete "origin/xxxx" remote branches (destroyed by their creator), with "git remote prune origin" or the "--prune" option of git fetch.
+
+(Almost) daily workflow: 
+* important evolutions (new service, new messaging...) take place in separate branches
+* minor bugfixes, or microevolutions of tests/mockups can take place directly on the master branch, as long as it remains **stable**
+* check the changes that have taken place on this repository on a daily basis (git fetch)
+* make "git rebase" on the last stable branch (typically origin/master) if it has moved, or at least "git merge" (but it is less clean)
+* Take care about cleaning obsolete branches after a rebase, and to warn other coders before/after any rebase of a "public" branch (without underscore), because it is then necessary to do "git remote origin prune".
+* make a "commit" for any autonomous modification (avoid grouping different evolutions in a commit), in order to facilitate possible future "revert".
+* push every day on a private remote branch ("origin/_static_mockup") the current modifications, to save them
+* push on a public branch ("origin/static_mockup") the stabilized modifications, ready to be merged into the master
+
+
+**Global workflow**
+
+<pre>
+- the development workflow is strongly linked to the use of a DVCS (e.g. GIT), see above
+- the "lightweight reviews" on the business code must be respected (only tests can avoid it):
+    - each "commit" must be preceded by a mini-review by the coder himself
+    - each "merge" of a colleague's code must give rise to a mini-review, **at least** to verify the impacts on the shared modules (core of the framework)
+    - when a new module is finalised and transferred to the Master branch, a complete review of the module must be carried out by a third party
+        - if it already knows the functional need behind this new development, it must ensure that it is respected during its review
+        - if she does not know the underlying need, she should note what this new module does, and compare this, in the end, with the expression of need
+- the tests must always ensure a code **correct** (which does what you want) and **robust** (which reacts well to pathological cases):
+   - any line of code must be *covered* by the test set (except for abnormal/unexpected error converters, and webservice clients replaced by mockups)
+   - any *requirement* present in the expressions of need must be tested
+   - sensitive algorithms must have dedicated unit tests, checking each possible path (do not skimp on mockups and monkey-patching)
+   - nominal cases and main error cases must be covered by end-to-end tests
+   - if new competing workflows appear, use a *Fuzzer* to check for the absence of **race-conditions**
+- assign Redmine tickets to themselves and update their status, but finally set them to "resolved" and not "closed "n to let the project managers close them after verification
+</pre>
