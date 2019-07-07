@@ -99,8 +99,6 @@ In rare cases, it's useful to specify the type of variable at the end of the nam
 
 **NAMES of CALLABLES**
 
-<pre>
-
 - is<smth>() or has<smth>() : readonly boolean getters
   - must return booleans (or very rarely, ternary values True/False/None, if properly documented)
   - shouldn't raise functional exceptions
@@ -130,7 +128,6 @@ In rare cases, it's useful to specify the type of variable at the end of the nam
   - should raise proper exceptions if action couldn't be performed
   - will probably have lots of side effets, and be non-idempotent
 
-</pre>
 
 For FILENAMES : there are no universal guidelines, but capitals should be avoided (problems with case-insensitive OS like windows, especially with Git). 
 And most importantly, STAY CONSISTENT with the naming of surrounding files, be it jquery.myplugin.js, jquery-myplugin.js or jquery_myplugin.js.
@@ -202,7 +199,6 @@ When using SCSS : the colors must be grouped into SCSS variables at the beginnin
 
 
 ## Workflow with GIT
-
 
 QUICK REF: http://ndpsoftware.com/git-cheatsheet.html
 
