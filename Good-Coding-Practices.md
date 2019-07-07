@@ -47,7 +47,7 @@ It also means that some intermediate ("wrapper") functions may be created only f
 
 
 
-## MISC REMARKS
+## Miscellaneous remarks
 
 A good summary to start (FR only) : http://sametmax.com/message-de-service-aux-debutants-en-python/
 
