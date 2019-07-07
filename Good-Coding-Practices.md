@@ -178,7 +178,7 @@ In CSS, always separate the intrinsic styles of an object (color, background, mi
 
 Make a HARMONIOUS css layout: the blocks must stack logically, without constantly using hacks (negative margins, huge line-height, block overlaps...); this allows to be robust and portable between browsers.
 
-Do not auto close tags that are supposed to have children (e. g. no <script/> or <div/>, put <script></script> or <div></div> instead), this can cause big bugs on some browsers or when loading angularJS templates.
+Do not auto close tags that are supposed to have children (e.g. `no <script/> or <div/>, put <script></script> or <div></div> instead`), this can cause big bugs on some browsers or when loading angularJS templates.
 
 When using SCSS : the colors must be grouped into SCSS variables at the beginning of the chain, to facilitate the "skinning" of the application.
 
@@ -217,7 +217,7 @@ Use "rebase" as much as possible as long as a branch is in development (do not m
 
 Consider deleting obsolete "origin/xxxx" remote branches (destroyed by their creator), with "git remote prune origin" or the "--prune" option of git fetch.
 
-**(Almost) daily workflow **
+**(Almost) daily workflow**
 
 * important evolutions (new service, new messaging...) take place in separate branches
 * minor bugfixes, or microevolutions of tests/mockups can take place directly on the master branch, as long as it remains **stable**
@@ -230,7 +230,7 @@ Consider deleting obsolete "origin/xxxx" remote branches (destroyed by their cre
 * the "lightweight reviews" on the business code must be respected (only tests can avoid it):
     * each "commit" must be preceded by a mini-review by the coder himself
     * each "merge" of a colleague's code must give rise to a mini-review, **at least** to verify the impacts on the shared modules (core of the framework)
-    * when a new module is finalised and transferred to the Master branch, a complete review of the module must be carried out by a lead developer
-        - if the reviewer already knows the functional need behind this new development, he/she must ensure that it is respected, during the review
-        - if the reviewer does not know the underlying need, he/she should note what this new module does, and compare this, in the end, with the expression of need
+* when a new module is finalised and transferred to the Master branch, a complete review of the module must be carried out by a lead developer
+   * if the reviewer already knows the functional need behind this new development, he/she must ensure that it is respected, during the review
+   * if the reviewer does not know the underlying need, he/she should note what this new module does, and compare this, in the end, with the expression of need
 
