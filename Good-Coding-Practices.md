@@ -1,6 +1,7 @@
 
 # GENERAL PRINCIPLES
 
+(Another approach of good coding principles in Python is here: https://github.com/zedr/clean-code-python)
 
 These are things to take to heart.  If you aren’t thinking, acting, and implementing based on these you WILL have issues.
 
