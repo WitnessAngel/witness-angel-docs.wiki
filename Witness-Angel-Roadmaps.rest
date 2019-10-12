@@ -10,5 +10,5 @@ Long Term
 Non-technical Roadmap
 =========================
 
-- Create partnerships with aossications, enterprises and states around the globe to setup at least a dozen Escrows (guardians of encryption/signing keys).
+- Create partnerships with associations, enterprises and states around the globe to setup at least a dozen Escrows (guardians of encryption/signing keys).
 
