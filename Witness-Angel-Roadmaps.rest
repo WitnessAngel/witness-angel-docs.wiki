@@ -4,11 +4,26 @@ Technical Roadmap
 Short Term 
 ---------------
 
+- develop gps/gryoscope/audio/image/video sensors for mobile phones
+- add local key storage for devices
+- add easy installation system (docker?) for escrows
+- add maintenance utilities (eg. over-encrypted backups of all keys) for escrows
+- add simple workflow for revelation authorization
+- add utilities to verify the integrity and legality of containers
+
+
 Long Term 
------------------
+----------------
+
+- take measures to prevent access to unencrypted keys in memory dumps?  (hard with python language)
+- develop hardware sensors with better performance/autonomy, hardware encryption routines, and special signing proving the posteriority of recordings
+- develop long-term storage and management software for containers
+- allow streaming of containers to personal NAS, or XOR container slices to clouds
+- add data-processing systems (to hide identities, nudity et.), and extract useful metadata from recordings
 
 Non-technical Roadmap
 =========================
 
-- Create partnerships with associations, enterprises and states around the globe to setup at least a dozen Escrows (guardians of encryption/signing keys).
+- create partnerships with associations, enterprises and states around the globe to setup at least a dozen Escrow Webservices (guardians of encryption/signing keys).
+- add the "write-only recording" concept to the law, and define its authorized use cases
 
