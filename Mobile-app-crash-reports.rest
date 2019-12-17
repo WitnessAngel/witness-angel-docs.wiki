@@ -1,0 +1,35 @@
+The Witness Angel smartphone app is equipped with a crash handler, which will attempt to post a report to a remote server when an error is encountered at launch (typically if accessing sensors or storage fails). If the crash happens in too early stages of program initialization, the report won't be posted.
+
+This feature is extremly helpful to ensure that the app works on a wide range on devices.
+
+But please note that no personal information will be posted in any case, only very generic information and tracebacks.
+
+Here is an example of such a crash report::
+
+    SYSTEM INFO
+    ===================
+    BASE_OS:
+    BRAND: OnePlus
+    CODENAME: REL
+    DEVICE: OnePlus3T
+    MANUFACTURER: OnePlus
+    MODEL: ONEPLUS A3003
+    PRODUCT: OnePlus3
+    RELEASE: 8.0.0
+    SDK_INT: 26
+    SOFTWARE: WACLIENT
+    WACLIENT_TYPE: APPLICATION
+
+    EXCEPTION
+    ===================
+    Traceback (most recent call last):
+      File "main.py", line 20, in launch_app_or_service
+        main()
+      File "./waclient/app.py", line 299, in main
+        WitnessAngelClientApp().run()
+      File "kivy/app.py", line 854, in run
+      File "kivy/_event.pyx", line 707, in kivy._event.EventDispatcher.dispatch
+      File "./waclient/app.py", line 147, in on_start
+        BAD_VARIABLE
+    NameError: name 'BAD_VARIABLE' is not defined
+
