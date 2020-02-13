@@ -51,5 +51,5 @@ Indeed, since timestamping servers are trusted entities, using chains of authori
 
 External agents will be able to constantly monitor the different blockchains, and raise alerts in case of anomalies.
 
-Optionaly, the server might return to the client a signature payload, less meaningful but easier to check using the server's public key.
+Optionally, the server might return to the client a signature payload, less meaningful but easier to check using the server's public key.
 
