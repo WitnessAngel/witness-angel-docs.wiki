@@ -1,0 +1,55 @@
+
+Initiatives like https://opentimestamps.org/ provide timestamping to the public, and thus proofs of data anteriority and integrity, thanks to blockchains like Bitcoin or Ethereum. 
+
+However, blockains are complex and energy-consuming due to their consensus needs, and might still end up forking. Since timestamping doesn't require a consensus between servers, but only some proof that a chain was not tampered with, much simpler systems might be used. 
+
+Here is a draft of specifications for a low-tech, low-consumption timestamping server, meant for easy deployment.
+
+
+How it works
+==================
+
+The timestamping server is single process with a few threads, having exclusive access to the timestamping log.
+
+The client sends a message to be timestamped, typically a cryptographic hash of a document.
+
+The server embeds this message in a json-compatible structure, along with one or more hashes of the previous node in the chain. 
+
+This structure is then written to the log file as a new node: a single-line, UTF8-encoded, ordered-fields JSON dict. The log file is periodically rotated due to size concerns, and of course backed up.
+
+Example of such a structure::
+
+    {
+        "id": 1726726,                    # Auto-increment index (for debugging mainly)
+        "message": ["A767C...909", ...]   # Client-submitted messages (could be hex or anything)
+        "sha512": "28546...BE5",          # Hex hash of previous node with algo1
+        "argon2": "544B...F51",           # Hex hash of previous node with algo1
+        "time": "2020-02-24T18:00:00Z",   # UTC timestamp of node creation
+    }
+
+Several messages can be added to a same node, to optimize performances.
+
+The use of multiple string hash algorithms allows the chain to be still trustworthy even if one of them falls prey to collision attacks.
+
+Data persistence is ensured by flushing disk buffers after each write, and before responding to client.
+
+Due to hash chaining, no node of the chain can be modified/inserted/removed without the tail of the chain becoming invalid.
+
+So the main burden of the timestamping server is to periodically *propagate* the tail node of its chain to external, neutral, guardians. 
+Whoever has a copy of the chain only needs these "savepoints" to demonstrate the authenticity of its data.
+
+These guardians can be:
+
+- other timestamping server, which just receive and store these "savepoints" in a master/slave fashion, without relation to their own blockchain.
+- public GIT repositories
+- mailing-lists
+- all kinds of trusted third party, notary, official agency...
+
+Once tail nodes are propagated, this way, all throughout the web, it is still possible to create a fake blockchain, but its incoherence with regards to other copies will immediately falsify it.
+
+Indeed, since timestamping servers are trusted entities, using chains of authority (SSL certificate, DNS ownership...) to recognize each other, such "forks" are very unlikely to create any ambiguity on which one is right.
+
+External agents will be able to constantly monitor the different blockchains, and raise alerts in case of anomalies.
+
+Optionaly, the server might return to the client a signature payload, less meaningful but easier to check using the server's public key.
+
