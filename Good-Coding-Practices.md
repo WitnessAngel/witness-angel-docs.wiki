@@ -202,6 +202,8 @@ When using SCSS : the colors must be grouped into SCSS variables at the beginnin
 
 # Workflow with GIT
 
+IMPORTANT : before all, configure your NAME and EMAIL as author in GIT, else your commits will have wrong information.
+
 QUICK REF: http://ndpsoftware.com/git-cheatsheet.html
 
 The docstrings of the code, and commit messages of Git, must be imperative ("Compile files and output a json string", "Fix syntax errors in build.sh"...). It is less natural to write than from the present or the past, but much more natural when it comes to rereading them (git cherry picking, self-documentation...).
