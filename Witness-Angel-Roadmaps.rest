@@ -4,8 +4,13 @@ Technical Roadmap
 Short Term 
 ---------------
 
-- develop gps/gryoscope/audio/image/video sensors for mobile phones
-- add local key storage for devices
+- search for ULTRA LOW CONSUMPTION sensors for microphone/camera. Without these, the W.A can't rerun constantly, and so crucial context data will alwys be missing in case of trouble.
+
+
+Mid Term 
+---------------
+
+- add auto-tests feature, sending+decrypting recent piece of data
 - add easy installation system (docker?) for escrows
 - add maintenance utilities (eg. over-encrypted backups of all keys) for escrows
 - add simple workflow for revelation authorization
@@ -20,6 +25,8 @@ Long Term
 - develop long-term storage and management software for containers
 - allow streaming of containers to personal NAS, or XOR container slices to clouds
 - add data-processing systems (to hide identities, nudity et.), and extract useful metadata from recordings
+- add "proof of posteriority" to data, thanks to devices having their own private (and certified) signing key
+
 
 Non-technical Roadmap
 =========================
