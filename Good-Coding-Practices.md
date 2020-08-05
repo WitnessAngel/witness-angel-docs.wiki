@@ -63,9 +63,12 @@ Put some lines (or even explanatory comments) between meaningful chunks of code,
 
 Docstrings and comments must be kept up-to-date, and inform about any non-obvious design choice or functional corner-cases (make them appear in RED or other visible color in your IDE)
 
-Use assertions in code to help maintainers determine which values are nullable or not, and which types the "unusual variables" may have (=> the implicit "contract" of the method); or use function annotations
+Python comments start by a space and a capital case (unlink dead code commented out)
 
-Also use assertions in code to securize hard-to-test invariants and behaviours
+Use assertions in code to help maintainers determine which values are nullable or not, and which types the "unusual variables" may have (=> the implicit "contract" of the method); or use function annotations.
+Also use assertions in code to securize hard-to-test invariants and behaviours.
+
+But these assertions are used only for INTERNAL checks, for things that should NEVER happen unless there is a programming error. If it depends on user input or external conditions (network connectivity...), use proper exceptions.
 
 Mockups must be thoroughly tested, and the same tests must pass against REAL third-party servers.
 
@@ -74,6 +77,10 @@ Use NATURAL types and exceptions inside the framwork, no "0" strings, nor meanin
 NEVER `try...except: pass`
 
 NEVER `raise MyException()` without an explicit error message
+
+NEVER exit() in library code, as it would crash the client software/server - raise exception and let it decide what to do.
+
+A "print()" shouldn't remain uncommented in library code, as it can alter the working of server components ; only use them for temporary debugging, or for command line tools ; always use logging utilities for normal messages/warnings.
 
 Use MEANINGFUL names for methods and variables (http://www.wordreference.com/), and respect their meaning
 
