@@ -143,6 +143,8 @@ And most importantly, STAY CONSISTENT with the naming of surrounding files, be i
 
 Avoid using, for important concepts of the application, identifiers that are invalid in one of the languages used; therefore prefer underscores to hyphens for IDs that should be accessible from javascript, and avoid reserved words like "class", "switch", "boolean".
 
+Try to make your names UNIQUE, to simplify refactoring ; calling some fields "type" or "action" might be meaningful in a context, but won't allow for easy search/replace refactoring. Having long and specific names might look awkward sometimes, but ensures you'll easily be able to check where they are used.
+
 
 ## Testing
 
