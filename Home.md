@@ -1,4 +1,4 @@
-Welcome to the wiki for all VictimTech and Witness-Angel related things!
+_Welcome to the wiki for all kinds of VictimTech and Witness-Angel related things!_
 
 # Guidelines for VictimTech Organizations
 
