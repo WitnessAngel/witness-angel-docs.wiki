@@ -35,7 +35,7 @@ Ordering : list the hashtags from the most specific and relevant, to the least.
 
 * #SexualHarassment #harassment #violence 
 
-Always rely on hashtag popularity, which is more important than all these rules : good hashtags must be widely used, but not too much, else your post will be invisible in the mass. For example, hashtags used on 1k to 50k posts and relevant to your activity are much better than trendy hashtags shared millions of times. 
+Always rely on **hashtag popularity**, which is more important than all these rules : good hashtags must be widely used, but not too much, else your post will be invisible in the mass. For example, hashtags used on 1k to 50k posts and relevant to your activity are much better than trendy hashtags shared millions of times. 
 
 Use tools like these to track hashtag popularity:
 
@@ -44,6 +44,6 @@ Use tools like these to track hashtag popularity:
 
 ## Advice specific to VictimTech organizations
 
-We promote the use of the hashtag "#VictimTech" as a rallying sign for all organizations which innovate technologically to help victims and tackle violence.
+We promote the use of the hashtag **#VictimTech** as a rallying sign for all organizations which innovate technologically to help victims and tackle violence.
 
 * #rape #testimony #JudicialEvidence #VictimTech
