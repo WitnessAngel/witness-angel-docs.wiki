@@ -108,31 +108,31 @@ In rare cases, it's useful to specify the type of variable at the end of the nam
 
 **NAMES of CALLABLES**
 
-- is<smth>() or has<smth>() : readonly boolean getters
+- is_smth() or has_smth() : readonly boolean getters
   - must return booleans (or very rarely, ternary values True/False/None, if properly documented)
   - shouldn't raise functional exceptions
   - should be idempotent, and side-effects free
-- get<smth>() : standard getter
+- get_smth() : standard getter
   - must return the value asked for, whatever its type
   - should raise exceptions if value can't be gotten
   - should be idempotent
   - side effects should be limited to fetching/computation operations, and caching of values
   - in rare case, may return "None" if value can't be gotten, instead of raising exception (but then the name of the function had better reflect it, eg. get_user_or_none())
-- set<smth>() or delete<smth>(): standard setter/deleter
+- set_smth() or delete_smth(): standard setter/deleter
   - will most of the time have no return value
   - might raise exceptions
   - will often be idempotent (unless specific workflows are enforced)
   - may lead to lots of side effects
-- ensure<smth>() : execute task if needed, to reach normalized state
+- ensure_smth() : execute task if needed, to reach normalized state
   - should most of the time have no return value
   - will raise functional exceptions if the task can't be done
   - should modify the system, but then be idempotent, 
-- check<smth>() or validate<smth>() : check values and alert if failure
+- check_smth() or validate_smth() : check values and alert if failure
   - might return coerced values, if properly documented so 
   - should raise proper exceptions if state is not as expected
   - rarely, such APIs notify wrong values just by return false (but it's an error-prone behaviour)
   - should be idempotent, and mostly side-effects free
-- <action><smth>() : standard action (eg. restart_server())
+- (verb)_smth() : standard action (eg. restart_server())
   - might return values
   - should raise proper exceptions if action couldn't be performed
   - will probably have lots of side effets, and be non-idempotent
