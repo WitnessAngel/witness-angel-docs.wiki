@@ -24,7 +24,7 @@ Single-word hashtags must be written in lower case, and multi-word ones must be 
 Regarding accents : there are no definitive rules, but generally we don't use accents, except when it prevents ambiguity, or when hashtag popularity is better with accents. Avoiding accents also helps compatibility with English words.
 
 * EN : #emotion #tolerance #culpability
-* FR : #emotion #tolerance #culpabilité (#culpabilite is too rare)
+* FR : #emotion #tolerance #culpabilité (#culpabilite is too rare) #MariéDeForce
 
 Singular or plural ? Generally concepts don't need to use plurals, so we keep singular words unless they sound weird, mean something different, or are less popular than plural alternatives.
 
