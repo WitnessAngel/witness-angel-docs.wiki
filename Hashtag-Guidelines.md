@@ -2,7 +2,7 @@
 
 Hashtags on social networks like Instagram are fundamental: they give visibility to our contents thanks to recommender algorithms, and help people interested in finding similar publications.
 
-After reviewing good practices regarding hashtags, and studying the use of hashtags amongst VictimTech organizations, here are the guidelines that we have gathered.
+After reviewing good practices regarding hashtags, and studying the use of hashtags amongst VictimTech organizations, here are the guidelines that we propose to the community. Please get in touch to improve/correct them!
 
 ## Common rules for hashtags
 
