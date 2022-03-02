@@ -243,3 +243,13 @@ Consider deleting obsolete "origin/xxxx" remote branches (destroyed by their cre
    * if the reviewer already knows the functional need behind this new development, he/she must ensure that it is respected, during the review
    * if the reviewer does not know the underlying need, he/she should note what this new module does, and compare this, in the end, with the expression of need
 
+
+# Manual Testing Advice
+
+* All workflows must be tested in ALL languages, since bad wording interpolation might break otherwise correct code
+* Test on all platforms (especially desktop vs mobile)
+* Test clicking on buttons when nothing is selected
+* Test cancelling of action popups
+* Test help pages and forced refreshes
+* Check that result/error popups and toasts appear correctly
+* Test, with a special build, that the crash handler works as expected
