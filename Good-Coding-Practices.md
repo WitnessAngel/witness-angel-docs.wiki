@@ -251,5 +251,6 @@ Consider deleting obsolete "origin/xxxx" remote branches (destroyed by their cre
 * Test clicking on buttons when nothing is selected
 * Test cancelling of action popups
 * Test help pages and forced refreshes
+* Test misc. navigation, like "Home" and "Back" buttons (both on APP and on smartphone built-in button)
 * Check that result/error popups and toasts appear correctly
 * Test, with a special build, that the crash handler works as expected
